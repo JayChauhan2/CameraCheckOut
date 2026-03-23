@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>Doctors</title>
+{% endblock %}
+
+
+{% block formInfo %}
+
+<div class="container" id="historyDiv">
+    <h4>Patients</h4>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>DOB</th>
+                <th>Gender</th>
+                <th>Address</th>
+                <th>Phone Num.</th>
+                <th>Email Address</th>
+                <th>Insurance_ID</th>
+            </tr>
+        </thead>
+        <tbody id="contents">
+            
+            <tr>
+            {% for row in returnedsecond %}
+                <tr>
+                {% for r in row %}
+                <td>{{ r if r else '' }}</td>
+                {% endfor %}
+                </tr>
+            {% endfor %}
+                
+            </tr>
+
+
+        </tbody>
+    </table>
+    <br>
+    <hr>
+    <br>
+    <h4>Doctors</h4>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Specialization</th>
+                <th>Contact Number</th>
+                <th>Email</th>
+                <th>Department ID</th>
+            </tr>
+        </thead>
+        <tbody id="contents">
+            
+            <tr>
+            {% for row in returned %}
+                <tr>
+                {% for r in row %}
+                <td>{{ r if r else '' }}</td>
+                {% endfor %}
+                </tr>
+            {% endfor %}
+                
+            </tr>
+
+
+        </tbody>
+    </table>
+
+    <br>
+    <hr>
+    <br>
+    <h4>Departments</h4>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Department Name</th>
+                <th>Head of Department</th>
+            </tr>
+        </thead>
+        <tbody id="contents">
+            
+            <tr>
+            {% for row in returnedthird %}
+                <tr>
+                {% for r in row %}
+                <td>{{ r if r else '' }}</td>
+                {% endfor %}
+                </tr>
+            {% endfor %}
+                
+            </tr>
+
+
+        </tbody>
+    </table>
+    
+</div>
+{% endblock %}

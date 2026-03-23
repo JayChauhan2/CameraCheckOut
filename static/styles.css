@@ -1,0 +1,20 @@
+
+
+@keyframes disappear {
+    100% {
+        opacity: 0%;
+        display: none;
+    }
+}
+
+.warning {
+    margin: auto;
+    text-align: center;
+    background-color: #fec1c1;
+    height: 2rem;
+    line-height: 2rem;
+    animation-name: disappear;
+    animation-duration: 2s;
+    animation-fill-mode: forwards;
+
+}

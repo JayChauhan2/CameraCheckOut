@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    <title>Departments</title>
+{% endblock %}
+
+{% block formInfo %}
+
+<div id="warningAdd">
+</div>
+
+<div class="container text-center" id="passwordDiv">
+    <h5>Please enter password:</h5>
+    
+    <p>
+        <input type="text" value="" class="text-center" id="userGuess">
+        <button class="btn btn-dark" id="pSubmit">Submit</button>
+    </p>
+</div>
+
+<div class="container" id="historyDiv">
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Equipment</th>
+                <th>Checked Out Date</th>
+                <th>Checked Out Time</th>
+                <th>Returned Date</th>
+                <th>Returned Time</th>
+            </tr>
+        </thead>
+        <tbody id="contents">
+            {% for row in returned %}
+            <tr>
+                <td>{{ row[0] if row[0] else '' }}</td>
+                <td>{{ row[1] if row[1] else '' }}</td>
+                <td>
+                    {{ row[4] if row[4] else '' }}
+                </td>
+                <td>{{ row[5] if row[5] else '' }}</td>
+                <td>{{ row[6].strftime('%I:%M %p') if row[6] else '' }}</td>
+                <td>{{ row[2] if row[2] else '' }}</td>
+                <td>{{ row[3].strftime('%I:%M %p') if row[3] else '' }}</td>                  
+                
+            </tr>
+            {% endfor %}
+
+
+        </tbody>
+    </table>
+    
+</div>
+{% endblock %}
