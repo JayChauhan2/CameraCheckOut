@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Add User{% endblock %}
+
+{% block formInfo %}
+<h1>Create a Post</h1>
+<div class = "userInput">
+    <form method = "post" class = "form">
+        <label for = "username">Username: </label>
+        <br>
+        <input type = "text" name = "username">
+        <br>
+        <br>
+        <label for = "firstname">First Name: </label>
+        <br>
+        <input type = "text" name = "firstname">
+        <br>
+        <br>
+        <label for = "lastname">Last Name: </label>
+        <br>
+        <input type = "text" name = "lastname">
+        <br>
+        <br>
+        <label for = "email">Email: </label>
+        <br>
+        <input type = "text" name = "email">
+        <br>
+        <br>
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password">
+        <br>
+        <button type = "submit">Create User</button>
+    </form>
+</div>
+
+{% endblock %}
